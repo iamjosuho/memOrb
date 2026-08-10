@@ -1,63 +1,63 @@
 ---
 name: memorb-ingest
-description: "Wiki Ingest workflow: ingest raw content and update structured memory pages. Triggers: 讀這個, 整理這份逐字稿, 處理這篇文章, 幫我看這個 PDF, 這篇文章學到什麼. Prerequisite: memorb-conventions."
+description: |-
+  Ingest workflow: ingest raw content and update structured memory pages. Every time User share some information or story, use this 
+  Triggers: 讀這個, 整理這份逐字稿, 處理這篇文章, 幫我看這個 PDF, 這篇文章學到什麼. Prerequisite: memorb-conventions.
 ---
 
-# Memorb Ingest Skill
+# Memorb Ingest Skill (Pass 1: Capture & Distill)
 
 > LLM Wiki Architecture: **raw (sources) → wiki (memorbs/ structured pages) → schema (CLAUDE.md)**.
-> Ingest ensures consistency across all three layers when new raw material arrives.
+> `memorb-ingest` operates as **Pass 1** of the Two-Pass pipeline: it captures, deduplicates, and distills new information into atomic notes inside `memorbs/HQ/OrbTrack/`. Impact scanning and PARA sorting are deferred to **Pass 2** (`orbtrack-triage`).
 
 ## Orb Layout Decision (apply before any write)
 
-When creating a **new** orb in `memorbs/Long-Term/` or `memorbs/HQ/`:
-- **Has attachments** (images, PDFs, audio, etc.) → create a **bundle orb**: `mkdir {base}/{name}/` then write `{base}/{name}/{name}.md`; place attachment files in the same folder.
-- **No attachments** → create a **plain orb**: write `{base}/{name}.md` directly.
+When creating a **new** orb in `memorbs/HQ/OrbTrack/`:
+- **Has attachments** (images, PDFs, audio transcripts, etc.) → create a **bundle orb**: `mkdir memorbs/HQ/OrbTrack/{YYYY-MM-DD}-{HHMM}-{Title}/` then write `memorbs/HQ/OrbTrack/{YYYY-MM-DD}-{HHMM}-{Title}/{YYYY-MM-DD}-{HHMM}-{Title}.md`; place attachment files in the same folder.
+- **No attachments** → create a **plain orb**: write `memorbs/HQ/OrbTrack/{YYYY-MM-DD}-{HHMM}-{Title}.md` directly.
 
-When **updating an existing** orb, resolve its path first (two-step lookup):
-1. Check `{base}/{name}.md` — if found, it is a plain orb; update it.
-2. If not found, check `{base}/{name}/{name}.md` — if found, it is a bundle orb; update the inner `.md` file.
+## Execution Sequence (Pass 1: Capture & Distill)
 
-## Execution Sequence (Strict Order)
+1. **Deduplication & Anti-Noise Check (Before Write)**:
+   - Search `memorbs/` and `memorbs/HQ/OrbTrack/` for existing matching pages or topics (`grep` titles, aliases, keywords).
+   - If the information is already recorded or is fragmented/too minor for a standalone note, **do NOT create a new note file**. Instead, skip to Step 4 and append a `訊號 (Signal)` line to `memorbs/log.md`.
 
-1. **Distill into an orb**:
-   - The distilled orb lands in `memorbs/HQ/OrbTrack/` unless it clearly belongs to an existing entity page.
-   - If there is no raw material to keep, it is a plain orb: `{name}.md`.
-2. **Keep the raw material inside the orb's bundle** *(only when there is any)*:
-   - Make the orb a bundle — `{name}/{name}.md` — and drop the transcript, clipping, or PDF alongside it in the same folder. Nothing goes to a shared attachment bucket and nothing is written outside `memorbs/`.
-   - **Documents only** (`.md`, `.txt`, `.pdf`, document scans). Audio and video never enter the vault; record where they live in the orb body instead.
-   - Web articles: keep the original URL in the orb's frontmatter/body; only bundle a clipping if one was actually captured.
-3. **Scan Impact & Update** (Core value of Ingest):
-   - `memorbs/Long-Term/People/` — People mentioned
-   - `memorbs/Long-Term/Projects/` — Projects impacted
-   - `memorbs/Long-Term/Orgs/` — Companies/entities
-   - `memorbs/HQ/glossary.md` — New terms
-   - Use the **two-step lookup** above to locate existing pages before writing; apply the **orb layout decision** above when creating new ones.
-   - No separate Context bucket — any environmental fact/domain rule worth keeping goes straight into whichever `memorbs/Long-Term/People`／`Orgs`／`Projects` page it's actually about.
-   - **Frontmatter Schema Enforcer**: Ensure target page frontmatter includes `aliases: []` (authority control) and `orb_emotions: []` (accumulated emotion tags like `joy`, `anxiety`, `fear`, `sadness`, `anger`, `disgust`).
-   - **Update Trace Rules**:
-     - **Fact Updates** (e.g. title changes, project status): Overwrite directly with latest state.
-     - **Decision/Principle Updates** (tagged `#orb/anger`, `#orb/sadness`, etc.): Retain change history and context in the page body to preserve reasoning lineage.
-   - **(Crucial) PARA Active Zones**: Extract actionable strategies/knowledge into corresponding active notes in `memorbs/Islands/` or `memorbs/Long-Term/Projects/`.
-4. **Ensure Reachability**: every newly created page must be linked from at least one existing page. There is no index file — reachability is guaranteed by bi-directional links alone, and an unlinked page is an orphan.
-5. **Log Event** *(mandatory — this is the timeline)*: Append near top of `memorbs/log.md`:
-   ```markdown
-   ## [YYYY-MM-DD] ingest | Title
-   - 內容：...
-   - 影響頁面：[[...]]、[[...]]
-   - 訊號：{使用者的原話片段；情緒；未成形的疑慮}
-   ```
-   The **訊號 (signal)** line is what `dream-studio` replays. Record anything the user said that carried weight but was not structured enough to become an orb — in their own words, unpolished. Omit the line only when there genuinely was no such signal.
-6. **Mandatory Triage Handoff (via Sub-agent)** *(mandatory — zero-leftover policy)*:
-   - Immediately after logging the event, trigger or launch a sub-agent to execute `orbtrack-triage` over `memorbs/HQ/OrbTrack/`.
-   - The sub-agent classifies and moves every newly distilled orb in `OrbTrack/` to its permanent PARA destination (`memorbs/Long-Term/{Projects,People,Orgs}/`, `memorbs/Islands/`, or `memorbs/Dump/`).
-   - `memorb-ingest` is only complete when `memorbs/HQ/OrbTrack/` is verified 100% empty.
+2. **Distill into an Atomic Note in OrbTrack**:
+   - Create a plain or bundle orb in `memorbs/HQ/OrbTrack/` using `{YYYY-MM-DD}-{HHMM}-{Title}` format.
+   - **Frontmatter Schema**:
+     ```yaml
+     ---
+     title: {Title}
+     date: YYYY-MM-DD
+     tags: [memory, atomic]   # Topic or atomic note tags; DO NOT use 'orbtrack' tag
+     status: unprocessed
+     ---
+     ```
+   - **Body Structure**:
+     - Main content / summary / context
+     - `## 使用者原話/訊號 (Signal)`: Record verbatim quotes, raw emotional nuances, or unresolved doubts.
 
+3. **Keep Raw Material inside Bundle** *(when attached)*:
+   - Drop documents (`.md`, `.txt`, `.pdf`, scans) alongside the main markdown file in the bundle orb folder. Never place raw audio/video in the vault — reference external links/locations instead.
+
+4. **Log Event (Mandatory Timeline Stream)**:
+   - Append near top of `memorbs/log.md`:
+     ```markdown
+     ## [YYYY-MM-DD] ingest | Title
+     - 內容：...
+     - 影響頁面：[[...]]
+     - 訊號：{使用者的原話片段；情緒；未成形的疑慮}
+     ```
+
+5. **Staging Landing (Completion of Pass 1)**:
+   - The distilled orb remains in `memorbs/HQ/OrbTrack/` with `status: unprocessed`.
+   - Report the created file path to the user. `memorb-ingest` (Pass 1) is now complete. The orb awaits Pass 2 (`orbtrack-triage`) for impact scanning and PARA classification.
 
 ## Red Flags
 
 | Rationalization | Reality |
 | :--- | :--- |
-| *"Summary done, scan impact later"* | Step 3 is the core of Ingest. Skipping it invalidates the ingest. |
-| *"Material affects only 1 page, skip log"* | `log.md` is the event stream. Every ingest requires a log entry. |
-| *"Orb left in OrbTrack is fine, next triage will catch it"* | Ingest is not complete until `OrbTrack` is triaged and empty via sub-agent handoff. |
+| *"It's just a chat, no need to log or capture"* | Any new personal story, decision, or experience shared during conversation should be captured into `OrbTrack/`. |
+| *"I'll tag it with `orbtrack`"* | `tags` should use topic or atomic tags (e.g. `[memory, atomic]`), not `orbtrack`. Folder location already defines staging. |
+| *"I'll immediately run triage and move it out"* | `memorb-ingest` stops at `OrbTrack/` (Pass 1). Impact scanning and PARA sorting belong strictly to `orbtrack-triage` (Pass 2). |
+

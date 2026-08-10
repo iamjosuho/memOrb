@@ -125,11 +125,11 @@ Core skills write only inside `memorbs/` and run to completion on a vault contai
 | `memorb`                | Gateway router. Read first; dispatches to the right sub-skill.                                                                                                       |
 | `memorb-conventions`    | Base layer: paths, folder structure, naming, YAML frontmatter schema, templates. Prerequisite for every write skill.                                                 |
 | `memorb-born`           | Phase 0 vault initialization — identity, advisor persona, communication preferences, core structure.                                                                 |
-| `memorb-ingest`         | Ingest raw material (transcripts, articles, PDFs) and update structured memory pages.                                                                                |
+| `memorb-ingest`         | Ingest Pass 1: Auto-capture conversation stories/experiences or distill raw material (transcripts, articles, PDFs) into atomic notes in `memorbs/HQ/OrbTrack/`. |
 | `memorb-query`          | Read memory before answering questions about people, projects, or decisions; backfill insights afterward.                                                            |
 | `memorb-lint`           | Memory health check — contradictions, stale pages, orphans, missing pages and links.                                                                                 |
 | `memorb-forgetter`      | Archive outdated or MUSTY-flagged pages to `memorbs/Dump/` and repair wiki-links.                                                                                    |
-| `orbtrack-triage`       | Clear the OrbTrack staging area, classifying and moving notes by PARA.                                                                                               |
+| `orbtrack-triage`       | Ingest Pass 2: Execute Impact Scan on entity pages, then classify and move notes by PARA to empty OrbTrack.                                                         |
 | `dream-studio`          | Monthly replay of the timeline — proposes Core orbs, adds or revises Beliefs, refreshes Island narrative, then rotates the log. Every write needs your confirmation. |
 | `island-reclamation`    | Stand up a new Island — define scope and naming, agree the file list, then build and sync.                                                                           |
 | `writing-memorb-skills` | Meta skill for adding or modifying any sub-skill in this suite.                                                                                                      |

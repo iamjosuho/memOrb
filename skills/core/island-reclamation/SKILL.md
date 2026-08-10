@@ -79,12 +79,12 @@ How the hybrid works in practice: knowledge belonging to a standing section goes
 
 ## Red Flags
 
-| Excuse | What is actually true |
-|------|---------|
-| "The user was perfectly clear, just build it" | Stages 1-3 are the iron rule. The cost of getting the naming level wrong is every link breaking later. |
-| "This goal sounds like an Island" | Anything with a finish line is a Project. Ask "what would count as done?" first. |
-| "Create the files now, adjust the structure later" | Renaming a folder breaks every wiki link. The structure conversation has to happen before anything is written. |
-| "The memory sync can wait until next time" | The naming and structure rationale is written into the MOC on the spot, not backfilled. `log.md` cannot wait either — a late entry no longer matches the real creation date, and the dream replay loses a segment. |
-| "Let me pre-fill the section notes with a bit of content" | Skeletons belong to the skill, content belongs to the user. Invented content pollutes the second brain. |
-| "I'll just decide the sections for the user" | Sections are the classification the user has to maintain for years. They go through propose-then-multi-select, always. |
-| "While I'm here I'll fix the router table / another skill" | Out of scope. Report problems in other skills back to the user; changes go through the `writing-memorb-skills` process. |
+| Excuse                                                     | What is actually true                                                                                                                                                                                              |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| "The user was perfectly clear, just build it"              | Stages 1-3 are the iron rule. The cost of getting the naming level wrong is every link breaking later.                                                                                                             |
+| "This goal sounds like an Island"                          | Anything with a finish line is a Project. Ask "what would count as done?" first.                                                                                                                                   |
+| "Create the files now, adjust the structure later"         | Renaming a folder breaks every wiki link. The structure conversation has to happen before anything is written.                                                                                                     |
+| "The memory sync can wait until next  time"                | The naming and structure rationale is written into the MOC on the spot, not backfilled. `log.md` cannot wait either — a late entry no longer matches the real creation date, and the dream replay loses a segment. |
+| "Let me pre-fill the section notes with a bit of content"  | Skeletons belong to the skill, content belongs to the user. Invented content pollutes the second brain.                                                                                                            |
+| "I'll just decide the sections for the user"               | Sections are the classification the user has to maintain for years. They go through propose-then-multi-select, always.                                                                                             |
+| "While I'm here I'll fix the router table / another skill" | Out of scope. Report problems in other skills back to the user; changes go through the `writing-memorb-skills` process.                                                                                            |

@@ -127,11 +127,11 @@ git submodule add https://github.com/iamjosuho/memorb.git .claude/skills/memorb-
 | `memorb` | 路由閘道。優先讀取，並自動分發至相應的子技能。 |
 | `memorb-conventions` | 底層規範：路徑解析、資料夾結構、命名規則、YAML Frontmatter 格式、範本庫。所有寫入技能的前置依賴。 |
 | `memorb-born` | Phase 0 記憶庫初始化 — 建立個人身分、AI 顧問 Persona、溝通偏好與核心目錄結構。 |
-| `memorb-ingest` | 萃取原始素材（逐字稿、文章、PDF）並更新結構化的記憶頁面。 |
+| `memorb-ingest` | Ingest 第一階段：對話自動凝結或萃取原始素材（逐字稿、文章、PDF）為 Atomic Note 放入 `memorbs/HQ/OrbTrack/`。 |
 | `memorb-query` | 在回答有關人物、專案或決策的問題前先檢索記憶庫，並於事後回補檢索紀錄。 |
 | `memorb-lint` | 記憶庫健康檢查 — 找出矛盾、過時頁面、孤兒筆記以及缺失的連結。 |
 | `memorb-forgetter` | 依據 MUSTY 標準將過時或被標記的頁面封存至 `memorbs/Dump/` 並修復雙向連結。 |
-| `orbtrack-triage` | 清空 OrbTrack 暫存區，依據 PARA 系統分類並移動筆記。 |
+| `orbtrack-triage` | Ingest 第二階段：執行實體 Impact 掃描、更新頁面，並依據 PARA 系統分類清空 OrbTrack。 |
 | `dream-studio` | 月度時間軸重播 — 提議 Core 核心記憶、新增或修訂 Belief 價值信念、更新性格島嶼敘述並輪替日誌。每一次寫入皆需經過你的確認。 |
 | `island-reclamation` | 開闢全新的性格島嶼 — 定義範圍與命名，確認檔案清單後進行建立與同步。 |
 | `writing-memorb-skills` | 後設技能（Meta Skill），用於在此套件中新增或修改任何子技能。 |

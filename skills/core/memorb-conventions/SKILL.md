@@ -291,6 +291,7 @@ memOrb does not overwrite the user's root `CLAUDE.md`. When initialized via `/me
 - Memory vault location: `memorbs/`
 - Read `memorbs/HQ/persona.md` and `memorbs/HQ/identity.md` at session start.
 - Routinely consult `memorbs/HQ/glossary.md` for domain terminology.
+- Automatically capture new user experiences, decisions, and stories during conversation into `memorbs/HQ/OrbTrack/` via `memorb-ingest` (Pass 1).
 <!-- memOrb:end -->
 ```
 

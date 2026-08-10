@@ -35,10 +35,10 @@ Extensions reside in `skills/extensions/{name}/SKILL.md`.
 | :--- | :--- | :--- |
 | **memorb-conventions** | `core/memorb-conventions` | Base layer: paths, directory structure (`memorbs/`), naming, frontmatter, templates. Required for ALL write ops. |
 | **memorb-born** | `core/memorb-born` | Vault initialization (Phase 0), persona seed setup, CLAUDE.md generation, or `/memorb-born` reset. |
-| **orbtrack-triage** | `core/orbtrack-triage` | Process OrbTrack (`memorbs/HQ/OrbTrack/`), PARA organization, note archiving |
+| **orbtrack-triage** | `core/orbtrack-triage` | Ingest Pass 2: Impact Scan on Long-Term entity pages, PARA organization, and zero-leftover triage of `memorbs/HQ/OrbTrack/`. |
 | **island-reclamation** | `core/island-reclamation` | Create new Island (long-term interest/responsibility domain): discuss structure before file creation |
 | **dream-studio** | `core/dream-studio` | Monthly memory replay: propose Core orbs, add/revise Belief orbs, refresh Island narrative. **Sole writer of `memorbs/HQ/Core/`.** |
-| **memorb-ingest** | `core/memorb-ingest` | Ingest raw materials (transcripts, articles, PDFs) into `memorbs/Long-Term/`／`memorbs/` wiki |
+| **memorb-ingest** | `core/memorb-ingest` | Ingest Pass 1: Auto-capture conversation stories/experiences or distill raw files (PDFs, transcripts) into atomic notes in `memorbs/HQ/OrbTrack/`. |
 | **memorb-query** | `core/memorb-query` | Q&A, comparisons, decision recommendations via `memorbs/Long-Term/`／`memorbs/` wiki |
 | **memorb-lint** | `core/memorb-lint` | Vault health check and `memorbs/Long-Term/`／`memorbs/` wiki MUSTY linting |
 | **memorb-forgetter** | `core/memorb-forgetter` | Execute MUSTY archiving to `memorbs/Dump/` and update vault Wiki Links |
