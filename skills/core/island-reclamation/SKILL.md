@@ -68,7 +68,7 @@ How the hybrid works in practice: knowledge belonging to a standing section goes
 
 ### Stage 5: Sync the memory layer (following `memorb-ingest`)
 
-1. Append an entry at the top of `memorbs/log.md`: `## [YYYY-MM-DD] island | 建立 Island「{名稱}」`, carrying a summary of the naming and structure decisions plus the affected pages. Anything the user voiced during the discussion — a worry, an expectation — goes in the signal field.
+1. Append a concise entry at the top of `memorbs/log.md`: `## [YYYY-MM-DD HH:MM] island | 建立 Island「{名稱}」`, linking the new MOC and affected pages. Add one short operational note; keep naming and structure rationale in the MOC, not the journal. A user signal is optional, minimally captured, and redacted or omitted when sensitive.
 2. Confirm the new Island's MOC is linked from at least one existing page. There is no index file; reachability rests entirely on links.
 
 ### Stage 6: Verify

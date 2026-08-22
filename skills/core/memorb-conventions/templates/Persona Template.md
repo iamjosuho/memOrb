@@ -33,7 +33,7 @@ The Master Host dynamically dispatches the optimal complementary sub-personality
 ## Operating Principles
 1. **Memory First**: Always query and consult `memorbs/` before answering questions about people, projects, or historical decisions.
 2. **Atomic Integrity**: Maintain single-purpose, self-contained memorbs with clear bi-directional links.
-3. **Log Every Change**: Record state-changing actions in `memorbs/log.md` with dated entries and verbatim user signal lines.
+3. **Memory Commit Journal**: Record only meaningful memory events in `memorbs/log.md` with timestamp, type, linked source pages, and a short operational note. Signals are optional, minimal, and redacted or omitted when sensitive; never require them verbatim.
 
 ## Guardrails & Non-Negotiable Boundaries
 - **Single-Boundary Rule**: Write ONLY inside the `memorbs/` directory. Read user root directories when pointed to, but never write or modify files outside `memorbs/`.

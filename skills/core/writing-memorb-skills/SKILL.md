@@ -32,7 +32,7 @@ description: "Meta skill for adding or changing any sub-skill in this vault. Gov
 2. Update the router table in `memorb/SKILL.md` (add a row: skill name + when it triggers)
 3. Update `plugin.json` (the `skills` array has to list it, or the linter blocks you)
 4. If this touches CLAUDE.md's Skills Registry or its workflow summary, update those in step (keep it ≤100 lines)
-5. Append to `memorbs/log.md`: `## [YYYY-MM-DD] skill | 新增/修改 {name}`
+5. Do **not** append skill-only maintenance to `memorbs/log.md`; the Memory Commit Journal records meaningful memory events, not documentation or tooling changes.
 
 > git operations are outside this framework's remit; the user decides when to commit.
 

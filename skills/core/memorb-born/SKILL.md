@@ -34,11 +34,11 @@ description: "Phase 0 Vault Initialization Skill: setup user identity, AI adviso
        cp -n "$CONVENTIONS_TEMPLATES"/*.md "$VAULT/memorbs/Templates/"
      fi
      ```
-   - Ensure initial creation of `memorbs/HQ/glossary.md` and timeline `memorbs/log.md` if not present, seeded with a `# Timeline — since {YYYY-MM-DD}` header.
+   - Ensure initial creation of `memorbs/HQ/glossary.md` and `memorbs/log.md` if not present, seeded with `# Memory Commit Journal — since {YYYY-MM-DD}`.
 4. **Generate/Update HQ Hot Cache**:
    - `memorbs/HQ/persona.md`: AI tone/role from Q3 (<100 lines).
    - `memorbs/HQ/identity.md`: name, birthday, education/career history, role, organization, goals, and key relationships table from Q1/Q2/Q4 (<100 lines).
    - `memorbs/HQ/glossary.md`: initial empty table for terms.
    - **CLAUDE.md Snippet**: Provide or append the non-intrusive `<!-- memOrb:start -->` protected block into `CLAUDE.md` (never overwrite existing personal rules).
-5. **Log Event**:
-   - Record initialization in `memorbs/log.md`.
+5. **Journal Boundary**:
+   - Initialization creates the journal header only. Do not add a setup-only entry; the journal is reserved for meaningful memory events with linked source pages.

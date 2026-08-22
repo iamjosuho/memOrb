@@ -48,7 +48,9 @@ OrbTrack is a **staging area** and nothing more — unprocessed, awaiting classi
    - Move the file/folder (`mv`).
    - Update frontmatter: `status: unprocessed` → `status: processed` (or `active` for entity/island pages).
 
-6. **Verify Zero-Leftover**:
+6. **Record the Triage Commit**:
+   - If this pass processed one or more items, append one concise `triage` entry at the top of `memorbs/log.md`, linking the moved orbs and every changed Long-Term, Island, or glossary page. Use a short operational note (for example, `已完成 N 筆分流與影響更新。`); do not duplicate orb content or classification reasoning.
+7. **Verify Zero-Leftover**:
    - Confirm `memorbs/HQ/OrbTrack/` is completely empty.
 
 ## Red Flags

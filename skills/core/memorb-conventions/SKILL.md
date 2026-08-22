@@ -53,7 +53,7 @@ So memOrb grows exactly **one** folder in the user's vault:
     │   ├── People/             ← key collaborators (flat PascalCase files: AlexChen.md or AlexChen-AcmeCorp.md)
     │   └── Orgs/               ← organizations and teams (PascalCase files: AcmeCorp.md)
     ├── Dump/{category}/        ← pages retired under MUSTY (moved in by memorb-forgetter)
-    ├── log.md                  ← the current period's timeline (see below)
+    ├── log.md                  ← the current Memory Commit Journal (see below)
     └── log/{YYYY-MM}.md        ← archived periods (rotated by dream-studio)
 ```
 
@@ -65,40 +65,40 @@ So memOrb grows exactly **one** folder in the user's vault:
 > **Note (migrated 2026-07-26)**: `Islands/` and `Long-Term/` used to sit at the vault root and were moved under `memorbs/`. memOrb now creates a single folder in the user's vault.
 > **Note (resolved 2026-07-28)**: `memorbs/Long-Term/People/` is strictly flat `memorbs/Long-Term/People/{PascalName}.md` (or `{PascalName}/` bundle). Filenames use no-space `PascalCase` (e.g. `AlexChen.md`). Disambiguation for name collisions uses hyphenated PascalCase (`AlexChen-AcmeCorp.md`). Frontmatter `aliases` carries natural display names (`['Alex Chen']`).
 > **Note**: `persona.md` and `identity.md` are fixed Hot Cache files (exactly one of each). `Core/` and `Belief/` are folders of orbs (one per file, growing indefinitely). Four distinct roles — do not conflate them.
-> **Note**: the `daily-note`, `weekly-retro`, and `session-closeout` skills were removed on 2026-07-26. The timeline role moved to `memorbs/log.md` (below); weekly review is task management rather than memory work; git operations are out of scope for this framework.
+> **Note**: the `daily-note`, `weekly-retro`, and `session-closeout` skills were removed on 2026-07-26. Their period-index role moved to the Memory Commit Journal in `memorbs/log.md` (below); weekly review is task management rather than memory work; git operations are out of scope for this framework.
 > **Note**: the `memorbs/MEMORY.md` whole-vault index was abolished on 2026-07-26. **The filesystem is the index.** A hand-maintained index always drifts from the files — the old linter even had a rule for "orphan pages the index failed to list", which was itself proof of the drift — and the 200-line cap meant it could never scale. Look things up with `ls` plus `grep` over content and `aliases`. Reachability is now guaranteed by **bi-directional links**: every new page must be linked from at least one existing page, and a page nothing links to is an orphan for `memorb-lint` to catch.
 
-## `memorbs/log.md`: the timeline
+## `memorbs/log.md`: Memory Commit Journal
 
-log.md is this system's only **record of when**. Entity pages under `memorbs/Long-Term/` are living documents that accumulate continuously and cannot reconstruct "what happened in June". OrbTrack is emptied by design. File mtimes change when you fix a typo. So the log is the only thing that holds a period, and `dream-studio`'s replay depends entirely on it.
+`log.md` is a concise, reverse-chronological **Memory Commit Journal**: an index of meaningful memory operations, not a second knowledge store. The durable account remains in the linked source orbs, entity pages, MOCs, and Core/Belief pages. Use the journal to answer *what changed, when, and where to read the evidence*; do not restate the source content in it.
 
 ### Write rules
 
-**Every action that changes vault state leaves an entry**, appended in reverse order at the top of the file (newest first):
+Write an entry only for a meaningful memory event: `ingest`, `triage`, `decision`, `archive`, `island`, or `dream`. Log a `query` only when it records a consequential question, recommendation, or decision that is useful to revisit. Do not log routine reads, circulation metadata, lint-only repairs, skill maintenance, or other mechanical writes.
+
+Append the newest entry at the top:
 
 ```markdown
-## [YYYY-MM-DD] {type} | {one-line title}
-- 內容：{what happened}
+## [YYYY-MM-DD HH:MM] {type} | {short title}
 - 影響頁面：[[...]]、[[...]]
-- 訊號：{the user's own words; emotion; an unresolved doubt}   ← optional, but this is what the dream feeds on
+- 操作註記：{one short operational outcome, reason, or next step}
+- 訊號（可選）：{minimal useful cue; redact or omit sensitive detail}
 ```
 
-`type` is one of: `ingest` | `triage` | `query` | `decision` | `lint` | `archive` | `island` | `skill` | `dream`
-
-### Why the signal line matters
-
-`dream-studio` finds resonance not in what the system did but in **what the user said and how it felt at the time**. "Something felt off after talking to Vic today" is not an idea and does not deserve an atomic note — but three months later it may be the source of a belief. **Record that kind of unformed signal here and nowhere else; do not force an orb for it.**
-
-Quote the user **verbatim**. A polished paraphrase reads false when the dream replays it months later.
+- `影響頁面` links every changed or affected source page needed to inspect the event. Prefer full-path links when names are ambiguous.
+- `操作註記` is commit-message length. It records the operation, not the orb's facts, narrative, or rationale already present in linked pages.
+- `訊號` is optional and never requires a verbatim quote. Capture only a minimal, useful cue; paraphrase or redact sensitive material, and omit it when no cue is needed.
 
 ### What does not belong in log.md
 
-- Circulation updates from `memorb-query` (`recall_count` / `last_recalled`) — high volume, no information, and they drown the real signals
-- Pure reads that changed no file
+- Orb contents, detailed analysis, duplicate facts, or a second copy of a decision's rationale
+- Routine reads or `memorb-query` circulation updates (`recall_count` / `last_recalled`)
+- Lint-only fixes, skill/documentation maintenance, or other non-memory administrative changes
+- Mandatory raw or verbatim user signals
 
 ### Rotation
 
-When `dream-studio` finishes, it archives the current `log.md` to `memorbs/log/{YYYY-MM}.md` and starts a fresh one with only a header. log.md therefore always holds exactly "since the last dream" and never grows without bound — the way the day's orbs are shipped to long-term storage overnight. Archived periods are kept, never deleted; the dream reads them when the user asks for a longer window.
+When `dream-studio` finishes, it archives the current `log.md` to `memorbs/log/{YYYY-MM}.md` and starts a fresh one with only a journal header and the confirmed dream entry. `log.md` therefore holds the current replay window without growing without bound. Archived periods are kept, never deleted; for a longer review, use an archived journal to select entries and then read their linked source pages.
 
 ## Read at the start of every session
 

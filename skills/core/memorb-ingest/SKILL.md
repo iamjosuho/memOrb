@@ -20,7 +20,7 @@ When creating a **new** orb in `memorbs/HQ/OrbTrack/`:
 
 1. **Deduplication & Anti-Noise Check (Before Write)**:
    - Search `memorbs/` and `memorbs/HQ/OrbTrack/` for existing matching pages or topics (`grep` titles, aliases, keywords).
-   - If the information is already recorded or is fragmented/too minor for a standalone note, **do NOT create a new note file**. Instead, skip to Step 4 and append a `訊號 (Signal)` line to `memorbs/log.md`.
+   - If the information is already recorded or is fragmented/too minor for a standalone note, **do NOT create a new note file or journal entry**. Report the duplicate/noise result; `log.md` is not a catch-all signal store.
 
 2. **Distill into an Atomic Note in OrbTrack**:
    - Create a plain or bundle orb in `memorbs/HQ/OrbTrack/` using `{YYYY-MM-DD}-{HHMM}-{Title}` format.
@@ -35,19 +35,20 @@ When creating a **new** orb in `memorbs/HQ/OrbTrack/`:
      ```
    - **Body Structure**:
      - Main content / summary / context
-     - `## 使用者原話/訊號 (Signal)`: Record verbatim quotes, raw emotional nuances, or unresolved doubts.
+     - `## 使用者訊號（可選）`: Record only a useful cue, paraphrased or redacted when sensitive. Never require a verbatim quote; omit the section when no cue is needed.
 
 3. **Keep Raw Material inside Bundle** *(when attached)*:
    - Drop documents (`.md`, `.txt`, `.pdf`, scans) alongside the main markdown file in the bundle orb folder. Never place raw audio/video in the vault — reference external links/locations instead.
 
-4. **Log Event (Mandatory Timeline Stream)**:
-   - Append near top of `memorbs/log.md`:
+4. **Record the Ingest Commit**:
+   - After creating the OrbTrack orb, append a concise `ingest` entry at the top of `memorbs/log.md`:
      ```markdown
-     ## [YYYY-MM-DD] ingest | Title
-     - 內容：...
-     - 影響頁面：[[...]]
-     - 訊號：{使用者的原話片段；情緒；未成形的疑慮}
+     ## [YYYY-MM-DD HH:MM] ingest | {Title}
+     - 影響頁面：[[memorbs/HQ/OrbTrack/{orb}]]
+     - 操作註記：已建立待分流 orb。
+     - 訊號（可選）：{minimal cue; redact or omit sensitive detail}
      ```
+   - Keep the journal entry an index only. Put content, analysis, and context in the linked orb, not in `log.md`.
 
 5. **Staging Landing (Completion of Pass 1)**:
    - The distilled orb remains in `memorbs/HQ/OrbTrack/` with `status: unprocessed`.

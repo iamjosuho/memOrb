@@ -23,11 +23,11 @@ description: "Memory Archive Executor (Mind Workers Forgetter): Archive outdated
    - Search the vault for all references to any of these patterns: `[[{name}]]`, `[[memorbs/Long-Term/{category}/{name}]]`, `[[memorbs/Long-Term/{category}/{name}/{name}]]`.
    - Rewrite all matches to `[[memorbs/Dump/{category}/{name}|{name}]]` so historical context is preserved without breaking links.
 5. **Attachments need no special handling**: raw material lives inside the orb's own bundle folder, so moving the folder in step 3 already carries it. Nothing is deleted — archiving is always a relocation.
-6. **Log Archive Event**:
-   - Append to `memorbs/log.md`:
+6. **Record the Archive Commit**:
+   - Append one concise `archive` entry to `memorbs/log.md`:
      ```markdown
-     ## [YYYY-MM-DD] archive | {name}
-     - Original Path: {base}/{category}/{name}.md  (or {name}/ for bundle)
-     - Layout: plain | bundle
-     - Reason: MUSTY criteria ({M/U/S/T/Y})
+     ## [YYYY-MM-DD HH:MM] archive | {name}
+     - 影響頁面：[[memorbs/Dump/{category}/{name}|{name}]]、[[...]]
+     - 操作註記：依 MUSTY {M/U/S/T/Y} 封存；已更新連結。
      ```
+   - Link the archived page and any source page whose state was affected. Keep original path, layout, and full rationale in the archived source page when needed; do not duplicate them in the journal.

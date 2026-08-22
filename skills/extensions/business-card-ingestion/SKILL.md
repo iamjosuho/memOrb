@@ -62,5 +62,5 @@ Once the file has moved, embed it in `{姓名}.md` at the appropriate spot (for 
 ### 5. Close out
 
 1. Confirm that every entity involved — the person and the organization — has been created or updated.
-2. Append an entry at the top of `memorbs/log.md`: `## [YYYY-MM-DD] ingest | 名片：{姓名}（{組織}）`, listing the pages you touched. If the user said anything about their relationship with this person or their impression of them, put it in the signal line — that is the raw material `dream-studio` feeds on, and it lives nowhere else.
+2. Append one concise `ingest` entry at the top of `memorbs/log.md`: `## [YYYY-MM-DD HH:MM] ingest | 名片：{姓名}（{組織}）`, linking the person and org pages plus a short operational note. A user signal is optional, minimal, and redacted or omitted when sensitive; do not duplicate the card details or relationship context in the journal.
 3. Report back to the user with the paths you created or changed.

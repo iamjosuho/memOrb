@@ -129,7 +129,7 @@ memorbs/HQ/OrbTrack/{YYYY-MM-DD}-{HHMM}-與{對象}面談/
 
 > **Audio never enters the vault.** A few hundred MB will drag down both the vault and git, and once written it cannot be deleted. Ask the user where they want to keep it (any path outside the vault is fine) and record that location plus the recording's duration in the orb body. This is the direct application of the `memorb-conventions` rule that only documents go in the vault.
 
-When you are finished, hand off to `memorb-ingest` for the full pipeline (scan the impact on `memorbs/Long-Term/People` and `memorbs/Long-Term/Projects`, write the `log.md` timeline entry, update the active PARA area). This skill's job is only "recording → reliable transcript + first-pass analysis"; it does not duplicate what `memorb-ingest` does.
+When you are finished, hand off to `memorb-ingest` for the full pipeline (scan the impact on `memorbs/Long-Term/People` and `memorbs/Long-Term/Projects`, write the concise `log.md` Memory Commit Journal entry, update the active PARA area). This skill's job is only "recording → reliable transcript + first-pass analysis"; it does not duplicate what `memorb-ingest` does.
 
 ## Notes
 
