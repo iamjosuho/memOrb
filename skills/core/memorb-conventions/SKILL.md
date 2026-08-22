@@ -66,7 +66,7 @@ So memOrb grows exactly **one** folder in the user's vault:
 > **Note (resolved 2026-07-28)**: `memorbs/Long-Term/People/` is strictly flat `memorbs/Long-Term/People/{PascalName}.md` (or `{PascalName}/` bundle). Filenames use no-space `PascalCase` (e.g. `AlexChen.md`). Disambiguation for name collisions uses hyphenated PascalCase (`AlexChen-AcmeCorp.md`). Frontmatter `aliases` carries natural display names (`['Alex Chen']`).
 > **Note**: `persona.md` and `identity.md` are fixed Hot Cache files (exactly one of each). `Core/` and `Belief/` are folders of orbs (one per file, growing indefinitely). Four distinct roles — do not conflate them.
 > **Note**: the `daily-note`, `weekly-retro`, and `session-closeout` skills were removed on 2026-07-26. Their period-index role moved to the Memory Commit Journal in `memorbs/log.md` (below); weekly review is task management rather than memory work; git operations are out of scope for this framework.
-> **Note**: the `memorbs/MEMORY.md` whole-vault index was abolished on 2026-07-26. **The filesystem is the index.** A hand-maintained index always drifts from the files — the old linter even had a rule for "orphan pages the index failed to list", which was itself proof of the drift — and the 200-line cap meant it could never scale. Look things up with `ls` plus `grep` over content and `aliases`. Reachability is now guaranteed by **bi-directional links**: every new page must be linked from at least one existing page, and a page nothing links to is an orphan for `memorb-lint` to catch.
+> **Note**: the `memorbs/MEMORY.md` whole-vault index was abolished on 2026-07-26. **The filesystem is the index.** A hand-maintained index always drifts from the files — the old linter even had a rule for "orphan pages the index failed to list", which was itself proof of the drift — and the 200-line cap meant it could never scale. Look things up with `ls` plus `grep` over content and `aliases`. Relationships use one canonical outgoing wiki link; Obsidian backlinks and `memorb-lint` derive incoming relationships. Never maintain duplicate reciprocal links as a synchronization requirement.
 
 ## `memorbs/log.md`: Memory Commit Journal
 
@@ -99,6 +99,13 @@ Append the newest entry at the top:
 ### Rotation
 
 When `dream-studio` finishes, it archives the current `log.md` to `memorbs/log/{YYYY-MM}.md` and starts a fresh one with only a journal header and the confirmed dream entry. `log.md` therefore holds the current replay window without growing without bound. Archived periods are kept, never deleted; for a longer review, use an archived journal to select entries and then read their linked source pages.
+
+## Link grammar and graph integrity
+
+- A relationship to another memOrb note **must** use an Obsidian wikilink: `[[memorbs/Long-Term/People/Alex|Alex]]` or `[[memorbs/HQ/Core/{slug}]]`.
+- Never write a bare internal note path such as `memorbs/Long-Term/People/Alex.md`, an extensionless `memorbs/Long-Term/People/Alex`, or a Markdown link such as `[Alex](memorbs/Long-Term/People/Alex.md)`. These strings create no dependable graph edge and do not reliably survive moves.
+- Each relationship has one canonical outgoing link from the page that makes the claim. Obsidian backlinks provide the reverse view; do not duplicate reciprocal links solely for synchronization.
+- When the user has manually moved or renamed notes/folders, route to `memorb-lint`. It runs its read-only link helper, presents exact proposed repairs, and changes only the links the user confirms.
 
 ## Read at the start of every session
 

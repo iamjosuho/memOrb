@@ -50,7 +50,8 @@ Three audiences, three languages, and they do not overlap:
 
 - Once a new skill is written, simulate a triggering scenario and walk the steps end to end, confirming the paths and commands actually run
 - Run `npm run lint` (equivalent to `node scripts/lint-skills.js`): it checks frontmatter validity, that the router table and the `skills/` directory agree (no orphan skill left unregistered in `plugin.json`), that the fixtures structure still matches the SSOT, and that no stale old-path spellings survive
-- On `git commit` the same linter runs again through `scripts/git-hooks/pre-commit` (installed by `scripts/install-hooks.sh`, hooked up automatically by the `prepare` script during `npm install`). Any error blocks the commit outright, so you find out immediately instead of a round later from a human
+- Run `npm run test:links` plus `npm run lint:fixtures`: the sandbox contract suite proves valid wikilinks pass while broken links and bare internal paths fail; the fixture vault then verifies that examples contain only resolvable Obsidian graph edges
+- On `git commit` the same skill and fixture-link linters run again through `scripts/git-hooks/pre-commit` (installed by `scripts/install-hooks.sh`, hooked up automatically by the `prepare` script during `npm install`). Any error blocks the commit outright, so you find out immediately instead of a round later from a human
 
 ### When the architecture is renamed (folder renames, namespaces retired)
 

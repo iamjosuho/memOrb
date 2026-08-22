@@ -5,7 +5,10 @@
   "main": "plugin.json",
   "scripts": {
     "lint": "node scripts/lint-skills.js",
-    "test": "node scripts/lint-skills.js && node scripts/test-e2e.js",
+    "lint:vault": "node scripts/lint-vault-links.js",
+    "lint:fixtures": "node scripts/lint-vault-links.js fixtures",
+    "test:links": "node scripts/test-link-lint.js",
+    "test": "node scripts/lint-skills.js && node scripts/test-link-lint.js && node scripts/lint-vault-links.js fixtures && node scripts/test-e2e.js",
     "clean": "bash scripts/reset-sandbox.sh --empty",
     "reset-sandbox": "bash scripts/reset-sandbox.sh",
     "install-hooks": "bash scripts/install-hooks.sh",

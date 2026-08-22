@@ -1,9 +1,21 @@
 ---
 name: memorb-lint
-description: "Wiki Lint workflow: a health check over the memory vault that surfaces contradictions, stale pages, orphans, missing pages, and missing links. Offer to run it before dream-studio. Triggers: tidy up memory, check the second brain, health check, does memory need updating, 整理 memory, 檢查第二大腦, 健檢, memory 有沒有要更新的."
+description: "Wiki Lint workflow: a health check over the memory vault that surfaces contradictions, stale pages, orphans, missing pages, broken wikilinks, and bare internal paths. Offer to run it before dream-studio or after manual moves/renames. Triggers: tidy up memory, check the second brain, health check, fix links, moved folder, renamed note, does memory need updating, 整理 memory, 檢查第二大腦, 健檢, 修復連結, 資料夾搬移, 筆記改名, memory 有沒有要更新的."
 ---
 
 # Memorb Lint Skill
+
+## Deterministic Obsidian Link Protection
+
+This skill uses the shipped read-only helper at `scripts/lint-vault-links.js` beside this `SKILL.md`. It parses active Markdown notes under `memorbs/` (excluding uninstantiated `Templates/`), validates Obsidian wikilinks, and rejects bare internal note paths such as `memorbs/Long-Term/People/Alex.md`. A bare path looks readable but creates no Obsidian graph edge and will not reliably update when a note moves.
+
+When the user has moved, renamed, reorganized, or manually edited vault notes, first locate this skill's directory and run the helper through `terminal`:
+
+```bash
+node "{memorb-lint skill directory}/scripts/lint-vault-links.js" "$VAULT"
+```
+
+The helper is **read-only**. It reports `BROKEN_WIKILINK`, `AMBIGUOUS_WIKILINK`, and `BARE_INTERNAL_PATH` with file paths and line numbers; it never rewrites user files.
 
 ## Bundle Orb Awareness
 
@@ -16,8 +28,12 @@ Apply this check whenever scanning for orphan pages, broken links, or unregister
 
 ## Order of operations
 
-1. List every file under `memorbs/Long-Term/`, `memorbs/HQ/Core`, and `memorbs/HQ/Belief`, then pick 3-5 pages at random and read them closely
-2. Go down the checklist below, judging each item against the **MUSTY retirement criteria**:
+1. Resolve `$VAULT`, then run the deterministic link helper before manually inspecting the vault. Record every `BROKEN_WIKILINK`, `AMBIGUOUS_WIKILINK`, and `BARE_INTERNAL_PATH` result.
+2. Present the link report to the user grouped by affected note. Explain the proposed conversion for each bare path (`memorbs/...` → `[[memorbs/...]]`) and the intended target for each broken link. **Do not rewrite links, move files, or guess ambiguous targets before the user confirms the proposed repair set.**
+3. After the user confirms, repair only the approved notes. Prefer canonical outgoing links: an event orb links to its People, Projects, Orgs, or Island; Obsidian derives the backlink. Do not add duplicated reciprocal links solely to satisfy a manual two-way rule.
+4. Re-run the helper. Completion requires zero link-helper errors for the selected scope; report remaining errors or warnings explicitly.
+5. List every file under `memorbs/Long-Term/`, `memorbs/HQ/Core`, and `memorbs/HQ/Belief`, then pick 3-5 pages at random and read them closely.
+6. Go down the checklist below, judging each item against the **MUSTY retirement criteria**:
 
 | Check | MUSTY letter | What it means |
 |--------|-----------|------|
@@ -29,13 +45,14 @@ Apply this check whenever scanning for orphan pages, broken links, or unregister
 | Media file in the vault | **Y** - Your collection doesn't need | Audio or video has appeared under `memorbs/` (`.m4a` / `.mp3` / `.wav` / `.mp4` …) ➔ only documents belong in the vault; report it, move it out, and record its location in the orb body |
 | Out of scope | **Y** - Your collection doesn't need | The content is not something the memory vault is here to hold; report it for a human decision |
 | Unregistered alias (Authority) | authority control | A linked source page uses an entity term that appears in no page's `aliases` list ➔ report it as a potential split note |
-| Missing page / missing cross-link | structural integrity | Source pages repeatedly refer to an entity with no page of its own, or a `memorbs/Long-Term/People/` page is not linked to its `memorbs/Long-Term/Projects/` page |
+| Missing page / missing canonical link | structural integrity | Source pages repeatedly refer to an entity with no page of its own, or a processed event has no outgoing link to any relevant `People`, `Projects`, `Orgs`, or Island page. Never require an entity page to hand-maintain a list of every event that links to it; Obsidian derives those backlinks. |
 | Broken journal | structural integrity | A meaningful entry lacks timestamp, type, linked source pages, or a short operational note; do not require daily entries or signal lines |
 
-3. **Bring the user a list of proposals to confirm**:
-   - Page fixes and expansions ➔ lint repairs them directly.
+7. **Bring the user a list of proposals to confirm**:
+   - Link repairs ➔ show the exact planned wikilink replacement or target before editing; repair only the notes the user approves.
+   - Page fixes and expansions ➔ repair directly only after the link-protection report is clean for the selected scope.
    - Page retirement and archiving ➔ get the user's confirmation, then call `memorb-forgetter` to perform the move into `memorbs/Dump/` and rewrite the wiki links automatically.
-4. Do **not** append lint-only fixes to `memorbs/log.md`. If a lint finding leads to a meaningful archive or other memory event, that executor records the corresponding journal entry.
+8. Do **not** append lint-only fixes to `memorbs/log.md`. If a lint finding leads to a meaningful archive or other memory event, that executor records the corresponding journal entry.
 
 ## Side checks (optional)
 
