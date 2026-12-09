@@ -1,0 +1,9 @@
+{
+  "id": "memorb-actions",
+  "name": "memOrb Actions",
+  "version": "1.0.0",
+  "minAppVersion": "1.9.0",
+  "description": "Start interactive Codex sessions for memOrb workflows from the Headquarters dashboard.",
+  "author": "iamjosuho",
+  "isDesktopOnly": true
+}

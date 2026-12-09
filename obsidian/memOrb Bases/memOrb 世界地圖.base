@@ -1,0 +1,21 @@
+filters:
+  and:
+    - 'file.ext == "md"'
+    - 'file.folder == "memOrb Bases/區域"'
+    - 'file.hasProperty("memorb_zone_order")'
+properties:
+  note.memorb_zone_summary:
+    displayName: 區域
+views:
+  - type: cards
+    name: 世界地圖
+    image: note.memorb_zone_cover
+    imageFit: cover
+    imageAspectRatio: 0.56
+    cardSize: 260
+    order:
+      - file.name
+      - note.memorb_zone_summary
+    sort:
+      - property: note.memorb_zone_order
+        direction: ASC

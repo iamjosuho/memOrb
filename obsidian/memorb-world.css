@@ -1,0 +1,120 @@
+.markdown-preview-view:is(.memorb-world, .memorb-zone) {
+  isolation: isolate;
+  background-image: radial-gradient(ellipse at top, color-mix(in srgb, #8b67d8 18%, transparent), transparent 72%);
+}
+
+.markdown-preview-view.memorb-world {
+  --memorb-scene-scrim:
+    linear-gradient(to bottom, transparent 56%, color-mix(in srgb, var(--background-primary) 45%, transparent) 89%, var(--background-primary) 100%),
+    linear-gradient(90deg, rgb(15 9 34 / 7%), rgb(20 12 44 / 30%) 42% 60%, rgb(15 9 34 / 7%));
+}
+
+.markdown-preview-view.memorb-zone {
+  --memorb-scene-scrim:
+    linear-gradient(to bottom, transparent 58%, var(--background-primary) 100%),
+    radial-gradient(ellipse 66% 66% at 50% 10%, rgb(17 12 32 / 88%), rgb(17 12 32 / 68%) 46%, transparent 100%);
+}
+
+.theme-light .markdown-preview-view:is(.memorb-world, .memorb-zone) {
+  --memorb-scene-scrim:
+    linear-gradient(to bottom, transparent 38%, var(--background-primary) 100%),
+    linear-gradient(90deg, rgb(251 247 255 / 30%), rgb(251 247 255 / 89%) 27% 73%, rgb(251 247 255 / 30%));
+}
+
+/* Use the native vault image embed so the panorama travels with the workbench. */
+.markdown-preview-view:is(.memorb-world, .memorb-zone) .el-p:has(> p > .image-embed[src^="memOrb Bases/場景/"]:only-child) {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.markdown-preview-view:is(.memorb-world, .memorb-zone) .el-p:has(> p > .image-embed[src^="memOrb Bases/場景/"]:only-child)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--memorb-scene-scrim);
+}
+
+.markdown-preview-view:is(.memorb-world, .memorb-zone) .el-p:has(> p > .image-embed[src^="memOrb Bases/場景/"]:only-child) :is(p, .image-embed, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.markdown-preview-view:is(.memorb-world, .memorb-zone) .el-p:has(> p > .image-embed[src^="memOrb Bases/場景/"]:only-child) img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.markdown-preview-view.memorb-world .markdown-preview-sizer {
+  --file-line-width: 740px;
+}
+
+.memorb-world .inline-title {
+  font-size: clamp(1.85rem, 4vw, 3.1rem);
+  letter-spacing: -0.03em;
+}
+
+.theme-dark :is(.memorb-world, .memorb-zone) :is(.inline-title, .el-p > p) {
+  text-shadow: 0 2px 10px rgb(12 7 24 / 95%);
+}
+
+.memorb-world .bases-embed .bases-header {
+  display: none;
+}
+
+.memorb-world .bases-cards-item {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #baa0ed 34%, var(--background-modifier-border));
+  box-shadow: 0 14px 34px rgb(15 9 34 / 32%);
+}
+
+.memorb-world .bases-cards-item:is(:hover, :focus-within) {
+  outline: 1px solid var(--interactive-accent);
+  outline-offset: -1px;
+}
+
+.memorb-world .bases-cards-label {
+  display: none;
+}
+
+.memorb-world .bases-cards-property.mod-title {
+  color: var(--text-normal);
+  font-size: 1rem;
+}
+
+.memorb-zone .inline-title {
+  border-inline-start: 4px solid var(--memorb-zone-accent, var(--interactive-accent));
+  padding-inline-start: 0.65em;
+}
+
+.memorb-zone .bases-embed {
+  background-color: var(--background-primary);
+  border-radius: 14px;
+  border: 1px solid var(--background-modifier-border);
+}
+
+.memorb-headquarters {
+  --memorb-zone-accent: #a98bfb;
+}
+
+.memorb-islands {
+  --memorb-zone-accent: #55b8a0;
+}
+
+.memorb-archive {
+  --memorb-zone-accent: #dca557;
+}
+
+.memorb-dump {
+  --memorb-zone-accent: #8f9bbd;
+}
+
+@media print {
+  .markdown-preview-view:is(.memorb-world, .memorb-zone) .el-p:has(> p > .image-embed[src^="memOrb Bases/場景/"]:only-child) {
+    display: none;
+  }
+}

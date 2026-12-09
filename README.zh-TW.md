@@ -112,6 +112,10 @@ git submodule add https://github.com/iamjosuho/memorb.git .claude/skills/memorb-
 
 設定完成後，Skills 即可透過自然語言直接觸發 — 無需使用 Slash 指令。觸發詞同時支援英文與繁體中文。
 
+### Obsidian 工作台
+
+[memOrb Obsidian 工作台](obsidian/README.md)以插畫世界地圖連接總部、性格島嶼、Long-Term 書庫和 Dump 封存區。macOS 上可從總部啟動 Codex，執行 OrbTrack 分類或開啟夢工廠。
+
 ---
 
 ## 🧠 Skills 技能集

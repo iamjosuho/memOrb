@@ -112,6 +112,10 @@ A 3–5 question onboarding builds `memorbs/HQ/persona.md` (your AI advisor's to
 
 Skills trigger from natural language — no slash commands required after setup. Trigger phrases are recognized in both English and Traditional Chinese.
 
+### Obsidian Workbench
+
+The [Obsidian Workbench](obsidian/README.md) opens an illustrated world map with Headquarters, the Islands of Personality, Long-Term shelves, and the Dump. On macOS, Headquarters can start interactive Codex sessions for OrbTrack triage and Dream Studio.
+
 ---
 
 ## 🧠 Skills

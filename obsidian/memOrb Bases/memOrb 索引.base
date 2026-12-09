@@ -1,0 +1,140 @@
+filters: 'file.ext == "md"'
+formulas:
+  note_link: 'file.asLink(if(note.title, note.title, file.basename))'
+  island_link: 'file.asLink(if(note.title, note.title, file.folder.replace(/^.*\//, "")))'
+properties:
+  formula.note_link:
+    displayName: 筆記
+  formula.island_link:
+    displayName: 島嶼
+  note.date:
+    displayName: 記錄日期
+  note.status:
+    displayName: 狀態
+  note.tags:
+    displayName: 標籤
+  note.aliases:
+    displayName: 別名
+  note.recall_count:
+    displayName: 回查次數
+  note.last_recalled:
+    displayName: 最近回查
+  note.orb_type:
+    displayName: 類型
+  note.formed_at:
+    displayName: 形成日期
+  note.archived_at:
+    displayName: 封存日期
+  file.folder:
+    displayName: 位置
+views:
+  - type: table
+    name: 待分流
+    filters:
+      and:
+        - 'file.inFolder("memorbs/HQ/OrbTrack")'
+        - or:
+            - 'file.folder == "memorbs/HQ/OrbTrack"'
+            - 'file.folder.endsWith("/" + file.basename)'
+    order:
+      - formula.note_link
+      - note.date
+      - note.status
+      - note.tags
+    sort:
+      - property: note.date
+        direction: DESC
+      - property: file.name
+        direction: DESC
+  - type: table
+    name: 專案
+    filters:
+      or:
+        - 'file.folder == "memorbs/Long-Term/Projects"'
+        - 'file.folder == "memorbs/Long-Term/Projects/" + file.basename'
+    order:
+      - formula.note_link
+      - note.status
+      - note.tags
+      - note.last_recalled
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 人物
+    filters:
+      or:
+        - 'file.folder == "memorbs/Long-Term/People"'
+        - 'file.folder == "memorbs/Long-Term/People/" + file.basename'
+    order:
+      - formula.note_link
+      - note.aliases
+      - note.recall_count
+      - note.last_recalled
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 組織
+    filters:
+      or:
+        - 'file.folder == "memorbs/Long-Term/Orgs"'
+        - 'file.folder == "memorbs/Long-Term/Orgs/" + file.basename'
+    order:
+      - formula.note_link
+      - note.aliases
+      - note.recall_count
+      - note.last_recalled
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 性格島嶼
+    filters:
+      and:
+        - '/^memorbs\/Islands\/[^/]+$/.matches(file.folder)'
+        - 'file.basename == "000-MOC"'
+    order:
+      - formula.island_link
+      - note.status
+      - note.tags
+      - file.folder
+    sort:
+      - property: file.folder
+        direction: ASC
+  - type: table
+    name: 核心記憶與信念
+    filters:
+      or:
+        - 'file.folder == "memorbs/HQ/Core"'
+        - 'file.folder == "memorbs/HQ/Core/" + file.basename'
+        - 'file.folder == "memorbs/HQ/Belief"'
+        - 'file.folder == "memorbs/HQ/Belief/" + file.basename'
+    order:
+      - formula.note_link
+      - note.orb_type
+      - note.formed_at
+    sort:
+      - property: note.formed_at
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 封存記憶
+    filters:
+      or:
+        - 'file.folder == "memorbs/Dump"'
+        - '/^memorbs\/Dump\/[^/]+$/.matches(file.folder)'
+        - and:
+            - '/^memorbs\/Dump\/[^/]+\/[^/]+$/.matches(file.folder)'
+            - 'file.folder.endsWith("/" + file.basename)'
+    order:
+      - formula.note_link
+      - note.archived_at
+      - note.tags
+      - file.folder
+    sort:
+      - property: note.archived_at
+        direction: DESC
+      - property: file.name
+        direction: ASC
