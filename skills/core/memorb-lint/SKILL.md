@@ -5,6 +5,19 @@ description: "Wiki Lint workflow: a health check over the memory vault that surf
 
 # Memorb Lint Skill
 
+## Deterministic Markdown Table Audit
+
+Run the read-only helper after every table write, or when the user reports shifted columns:
+
+```bash
+node "{memorb-lint skill directory}/scripts/lint-markdown-tables.js" "{affected-note.md}" "{another-note.md}"
+node "{memorb-lint skill directory}/scripts/lint-markdown-tables.js" "$VAULT/memorbs"
+```
+
+It returns JSON with scanned file/table counts and file/line findings. `UNESCAPED_WIKILINK_PIPE` identifies an alias pipe interpreted as a column separator; `TABLE_COLUMN_MISMATCH` compares each row with the separator row's declared width. YAML frontmatter and fenced examples are excluded. Exit codes: 0 clean, 1 findings, 2 invalid input.
+
+For formatting repairs authorized by the user, escape alias pipes inside table rows while preserving targets, labels, cells, and content. Re-run the audit on every repaired note and require zero findings. A whole-vault scan may expose older defects; report those separately and keep repairs within the requested scope. Target changes and ambiguous link repairs follow the confirmation workflow below. Formatting-only audits and repairs do not enter the Memory Commit Journal.
+
 ## Deterministic Obsidian Link Protection
 
 This skill uses the shipped read-only helper at `scripts/lint-vault-links.js` beside this `SKILL.md`. It parses active Markdown notes under `memorbs/` (excluding uninstantiated `Templates/`), validates Obsidian wikilinks, and rejects bare internal note paths such as `memorbs/Long-Term/People/Alex.md`. A bare path looks readable but creates no Obsidian graph edge and will not reliably update when a note moves.

@@ -4,7 +4,13 @@
   "description": "Agent-Agnostic Second Brain memory framework inspired by cognitive world-building and library science.",
   "author": "iamjosuho",
   "license": "MIT",
-  "keywords": ["memory", "second-brain", "cognitive-worldview", "obsidian", "agent-skill"],
+  "keywords": [
+    "memory",
+    "second-brain",
+    "cognitive-worldview",
+    "obsidian",
+    "agent-skill"
+  ],
   "homepage": "https://github.com/iamjosuho/memorb",
   "skills": [
     "./skills/memorb/SKILL.md",
@@ -20,12 +26,14 @@
     "./skills/core/dream-studio/SKILL.md",
     "./skills/extensions/business-card-ingestion/SKILL.md",
     "./skills/extensions/memorb-domain-query/SKILL.md",
-    "./skills/extensions/recording-transcription/SKILL.md"
+    "./skills/extensions/recording-transcription/SKILL.md",
+    "./skills/extensions/m365-meeting-note/SKILL.md"
   ],
   "skill_versions": {
     "./skills/core/dream-studio/SKILL.md": "v1",
     "./skills/extensions/business-card-ingestion/SKILL.md": "v2",
     "./skills/extensions/memorb-domain-query/SKILL.md": "v2",
-    "./skills/extensions/recording-transcription/SKILL.md": "v2"
+    "./skills/extensions/recording-transcription/SKILL.md": "v2",
+    "./skills/extensions/m365-meeting-note/SKILL.md": "v1"
   }
 }

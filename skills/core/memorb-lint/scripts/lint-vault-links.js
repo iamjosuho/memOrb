@@ -81,6 +81,9 @@ function maskNonLinkContexts(line, inFence) {
 function normalizeWikilinkTarget(rawTarget) {
   let target = rawTarget.trim();
   if (!target) return '';
+  // Markdown tables escape the alias separator; remove that syntax before
+  // resolving the note target, rather than treating it as a path separator.
+  target = target.replace(/\\\|/g, '|');
   target = target.split('|', 1)[0].trim();
   target = target.split('#', 1)[0].trim();
   target = target.split('^', 1)[0].trim();

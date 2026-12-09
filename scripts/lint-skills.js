@@ -349,9 +349,9 @@ const DEPRECATED_PATTERNS = [
     exemptFiles: [],
   },
   {
-    pattern: /(m365-meeting-note|obsidian-cli)/,
+    pattern: /obsidian-cli/,
     suggestion: 'recording-transcription or core memory tools',
-    reason: 'm365-meeting-note and obsidian-cli were removed on 2026-07-28 to streamline core framework.',
+    reason: 'obsidian-cli was removed on 2026-07-28 to streamline core framework.',
     exemptFiles: ['docs/skill-audit-2026-07-26.md', 'docs/worldview-mapping.md'],
   },
 ];

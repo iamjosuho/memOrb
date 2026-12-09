@@ -102,6 +102,12 @@ When `dream-studio` finishes, it archives the current `log.md` to `memorbs/log/{
 
 ## Link grammar and graph integrity
 
+### Markdown tables
+
+Inside table cells, escape every wikilink alias separator as `\|`: write `[[Target\|Label]]`. Outside tables, use the ordinary `[[Target|Label]]` syntax. Escape literal content pipes too, including pipes inside inline code; table column separators remain unescaped.
+
+After creating or editing any Markdown table, run the read-only `memorb-lint/scripts/lint-markdown-tables.js` helper against every affected note. Both `UNESCAPED_WIKILINK_PIPE` and `TABLE_COLUMN_MISMATCH` must be zero before delivering the notes. See `memorb-lint` for the command and report format.
+
 - A relationship to another memOrb note **must** use an Obsidian wikilink: `[[memorbs/Long-Term/People/Alex|Alex]]` or `[[memorbs/HQ/Core/{slug}]]`.
 - Never write a bare internal note path such as `memorbs/Long-Term/People/Alex.md`, an extensionless `memorbs/Long-Term/People/Alex`, or a Markdown link such as `[Alex](memorbs/Long-Term/People/Alex.md)`. These strings create no dependable graph edge and do not reliably survive moves.
 - Each relationship has one canonical outgoing link from the page that makes the claim. Obsidian backlinks provide the reverse view; do not duplicate reciprocal links solely for synchronization.

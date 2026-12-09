@@ -48,6 +48,7 @@ Extensions reside in `skills/extensions/{name}/SKILL.md`.
 ### Extension Skills (`memorb-extensions`)
 | Sub-skill | Location | Trigger / Scenario |
 | :--- | :--- | :--- |
+| **m365-meeting-note** | `extensions/m365-meeting-note` | Retrieve a Teams transcript and prepare an evidence-based meeting record. |
 | **recording-transcription** | `extensions/recording-transcription` | Non-Teams voice recordings (phone, interview, m4a) to transcript |
 | **business-card-ingestion** | `extensions/business-card-ingestion` | Business cards to `memorbs/Long-Term/People/` entity notes |
 | **memorb-domain-query** | `extensions/memorb-domain-query` | Bi-directional domain/email lookup & M365/Outlook integration |

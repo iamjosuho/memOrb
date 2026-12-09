@@ -8,11 +8,12 @@
     "lint:vault": "node scripts/lint-vault-links.js",
     "lint:fixtures": "node scripts/lint-vault-links.js fixtures",
     "test:links": "node scripts/test-link-lint.js",
-    "test": "node scripts/lint-skills.js && node scripts/test-link-lint.js && node scripts/lint-vault-links.js fixtures && node scripts/test-e2e.js",
+    "test": "node scripts/lint-skills.js && node scripts/test-link-lint.js && node scripts/lint-vault-links.js fixtures && node scripts/test-e2e.js && npm run test:tables",
     "clean": "bash scripts/reset-sandbox.sh --empty",
     "reset-sandbox": "bash scripts/reset-sandbox.sh",
     "install-hooks": "bash scripts/install-hooks.sh",
-    "prepare": "bash scripts/install-hooks.sh"
+    "prepare": "bash scripts/install-hooks.sh",
+    "test:tables": "node --test skills/core/memorb-lint/scripts/lint-markdown-tables.test.js"
   },
   "keywords": [
     "memory",
